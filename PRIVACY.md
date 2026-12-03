@@ -19,9 +19,9 @@ Uygulamayı kaldırdığınızda telefondaki tüm verileri (model, ayarlar, öğ
 Uygulama çocuklara yönelik değildir ve çocuklardan bilerek veri toplamaz.
 
 ## İletişim
-Sorularınız için: [İLETİŞİM E-POSTASI]
+Sorularınız için: info@soundchefapp.com
 
 ---
 
 ## English summary
-Sound Chef requires no account and collects no personal data; nothing is sent to our servers. The microphone is used only while you press the voice button; speech-to-text is done by your device's speech service (e.g. Google). The optional AI model is downloaded once from GitHub and runs on the device. Learned commands stay on your device unless you tap "SHARE". Payments are handled by Google Play. Uninstalling the app deletes all of its data. Contact: [CONTACT EMAIL]
+Sound Chef requires no account and collects no personal data; nothing is sent to our servers. The microphone is used only while you press the voice button; speech-to-text is done by your device's speech service (e.g. Google). The optional AI model is downloaded once from GitHub and runs on the device. Learned commands stay on your device unless you tap "SHARE". Payments are handled by Google Play. Uninstalling the app deletes all of its data. Contact: info@soundchefapp.com
