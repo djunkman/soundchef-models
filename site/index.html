@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sound Chef</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Sound Chef: Behringer X32 ve M32 uyumlu dijital mikserler için Türkçe ses asistanı. Telefondan canlı mikser, yazılı ve sesli komut, internetsiz yapay zeka.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: product site for sound engineers, confident and dark like a stage
+   IDEA a mixing console: channel strips, amber LCD, green SELECT, red MUTE
+   PICTURE the real live mixer screen in a landscape phone, full width under the title
+   COLOUR stage black #0a0a0a, amber #e3a857 leads, select green #3cc46b, mute red #e0605a
+   TYPE Barlow Condensed (console lettering) + Barlow
+   LAYOUT title + facts across the top, phone full width beneath; phone: stacked, phone fills width */
+:root{color-scheme:dark;--bg:#0a0a0a;--bg2:#121212;--line:#262626;--ink:#f2f0eb;--mute:#a3a09a;--amb:#e3a857;--amb2:#d9924a;--grn:#3cc46b;--red:#e0605a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--amb)}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px);font-weight:800}
+h3{font-size:24px;font-weight:700}
+p{margin:0}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-block:10px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:800 22px/1 "Barlow Condensed",sans-serif;color:var(--ink);text-decoration:none;letter-spacing:.04em}
+.logo b{color:var(--amb)}
+.logo svg{width:34px;height:34px}
+.links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+.links a{color:var(--mute);text-decoration:none;font-weight:500}
+.links a:hover{color:var(--ink)}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;background:var(--amb);color:#140d02;font:700 18px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-decoration:none;border:0}
+.cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hero{padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero h1{font-size:clamp(46px,7vw,84px);font-weight:800}
+.hero h1 span{display:block;color:var(--amb)}
+.lead{font-size:19px;color:#d8d5cf;max-width:34em;margin-top:18px}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.facts{display:grid;gap:0;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.facts b{font:800 34px/1 "Barlow Condensed",sans-serif;color:var(--amb);white-space:nowrap}
+.facts span{color:var(--mute)}
+.stage{margin-top:clamp(32px,5vw,56px);position:relative}
+.stage::before{content:"";position:absolute;left:-10%;right:-10%;top:30%;bottom:-40px;background:radial-gradient(60% 70% at 50% 40%,#3a2a0a 0%,transparent 70%);z-index:0}
+.phone{position:relative;z-index:1;background:#000;border:2px solid #2c2c2c;border-radius:34px;padding:12px;box-shadow:0 30px 60px -30px #000,inset 0 0 0 6px #111}
+.phone img{display:block;width:100%;height:auto;border-radius:22px}
+.phone.land{max-width:1080px;margin:0 auto;padding:14px 22px}
+.phone.port{max-width:330px;width:100%;margin:0 auto}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;padding-block:clamp(32px,5vw,64px);border-top:1px solid var(--line)}
+.feat:first-of-type{border-top:0}
+.feat.flip .txt{order:2}
+.feat .txt h2{margin-bottom:14px}
+.feat .txt p{color:#d8d5cf;max-width:32em}
+.feat ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.feat li{padding-left:28px;position:relative}
+.feat li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;border-radius:4px;background:var(--grn)}
+.say{display:inline-block;margin-top:18px;padding:10px 16px;border-radius:16px 16px 4px 16px;background:#0b5e48;color:#eafff6;font-weight:500}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
+.step{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px}
+.step svg{width:56px;height:56px;margin-bottom:12px}
+.step p{color:var(--mute);margin-top:8px}
+.safe{background:#140f06;border-block:1px solid #3a2a0a}
+.safe .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px 32px;margin-top:30px}
+.safe h3{color:var(--amb);margin-bottom:6px}
+.safe p{color:#d8d5cf}
+.btnrow{display:flex;gap:8px;margin-bottom:12px}
+.k{font:700 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#1a1a1a;color:var(--mute)}
+.k.ok{background:var(--amb);color:#140d02;border-color:var(--amb)}
+.k.mute{background:#7f1d1d;border-color:var(--red);color:#fff}
+.k.sel{background:#0b2414;border-color:#2f8f4e;color:#5fd38a}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:30px}
+.plan{border:1px solid var(--line);border-radius:18px;padding:26px;background:var(--bg2);display:flex;flex-direction:column;gap:12px}
+.plan.ai{border-color:var(--amb);background:linear-gradient(#1c1408,#121212 60%)}
+.plan h3{font-size:30px}
+.plan .price{font:700 20px/1 "Barlow Condensed",sans-serif;color:var(--amb)}
+.plan ul{margin:0;padding-left:20px;color:#d8d5cf;display:grid;gap:6px}
+.plan .cta{margin-top:auto;align-self:flex-start}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,64px)}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font:700 21px/1.2 "Barlow Condensed",sans-serif;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--amb);font-size:26px;line-height:.8}
+details[open] summary::after{content:"−"}
+details p{color:#d8d5cf;margin-top:10px}
+.close{text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.close p{color:var(--mute);margin-top:10px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px}
+footer b{color:var(--ink)}
+footer .legal{grid-column:1/-1;font-size:13px}
+@media(max-width:900px){.hero .top,.feat,.faq{grid-template-columns:minmax(0,1fr)}.feat.flip .txt{order:0}.steps{grid-template-columns:minmax(0,1fr)}.links{display:none}}
+@media(max-width:600px){.plans,.close,footer .wrap{grid-template-columns:minmax(0,1fr)}.phone.land{padding:8px 10px;border-radius:22px}.phone.land img{border-radius:12px}.nav .cta{display:none}.lead{font-size:17px}}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:p 2.4s ease-in-out infinite}@keyframes p{50%{box-shadow:0 0 0 6px #e3a85733}}}
+</style>
+</head><body>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Sound Chef ana sayfa"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="22" cy="15" r="8" fill="#f2efe8"/><circle cx="32" cy="11" r="9.5" fill="#f2efe8"/><circle cx="42" cy="15" r="8" fill="#f2efe8"/><rect x="20" y="15" width="24" height="12" rx="2" fill="#f2efe8"/><rect x="20" y="24" width="24" height="3" fill="#d6d1c6"/><circle cx="32" cy="40" r="14" fill="#e6b48a"/><circle cx="27" cy="37" r="1.8" fill="#2a2a2a"/><circle cx="37" cy="37" r="1.8" fill="#2a2a2a"/><path d="M24 44q4-3 8 0q4-3 8 0q-4 3-8 1q-4 2-8-1z" fill="#3a2a20"/><path d="M15 36C13 12 51 12 49 36" fill="none" stroke="#d9924a" stroke-width="3.5" stroke-linecap="round"/><rect x="10" y="32" width="8" height="15" rx="3.5" fill="#d9924a"/><rect x="46" y="32" width="8" height="15" rx="3.5" fill="#d9924a"/></svg>SOUND <b>CHEF</b></a>
+  <nav class="links"><a href="#ozellikler">Özellikler</a><a href="#nasil">Nasıl çalışır</a><a href="#guven">Güvenlik</a><a href="#paketler">Paketler</a><a href="#sss">SSS</a></nav>
+  <a class="cta" href="#paketler">Google Play'de yakında</a>
+</div></header>
+
+<main id="top">
+<section class="band hero"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Mikserin sahnede,<span>asistanın cebinde.</span></h1>
+      <p class="lead">Sound Chef, Behringer X32 ve M32 uyumlu mikserler için Türkçe ses asistanı. Telefondan mikseri yönet; ne istediğini yaz ya da söyle, Sound Chef anlasın ve onayınla uygulasın. Yapay zeka telefonda çalışır, internet gerekmez.</p>
+      <div class="acts"><a class="cta pulse" href="#paketler">Google Play'de yakında</a><a class="cta ghost" href="#ozellikler">Neler yapar?</a></div>
+    </div>
+    <div class="facts">
+      <div><b>32</b><span>kanal, bus, DCA ve ana çıkış tek ekranda</span></div>
+      <div><b>TR</b><span>yazılı ve sesli Türkçe komut, serbest cümleyle</span></div>
+      <div><b>398 MB</b><span>internetsiz yapay zeka, bir kez indirilir</span></div>
+    </div>
+  </div>
+  <div class="stage"><div class="phone land"><img src="mixer.jpg" width="1702" height="786" alt="Sound Chef canlı mikser ekranı: yatay telefonda 8 kanal fader, MUTE ve SOLO düğmeleri, yeşil SELECT düğmeleri"></div></div>
+</div></section>
+
+<section class="band" id="ozellikler"><div class="wrap">
+  <div class="feat">
+    <div class="txt">
+      <h2>Söyle, anlasın, onaylayınca uygulasın</h2>
+      <p>Mikser dilini bilmen gerekmez. “Dördüncü kanalı kulaklıkta dinlemek istiyorum” dersin; Sound Chef bunu <b>kanal 4 solo aç</b> olarak anlar, ne değişeceğini gösterir ve sen UYGULA'ya basmadan hiçbir şeye dokunmaz.</p>
+      <span class="say">vokali 2 desibel kıs</span>
+      <ul><li>Yazarak ya da mikrofona basıp konuşarak</li><li>Miktar söylemezsen sorar: “Kaç desibel? 1, 2, 3”</li><li>Her işlemin altında tek dokunuşla GERİ AL</li></ul>
+    </div>
+    <div class="phone port"><img src="asistan.jpg" width="786" height="1560" alt="Asistan sohbeti: kullanıcı 'dördüncü kanalı kulaklıkta dinlemek istiyorum' yazıyor, Sound Chef 'kanal 4 solo aç' onay kartı gösteriyor"></div>
+  </div>
+  <div class="feat flip">
+    <div class="txt">
+      <h2>Senden öğrenir</h2>
+      <p>Bir cümleyi yanlış anlarsa “Düzelt”e basıp doğrusunu yazarsın. Sound Chef bunu hatırlar; bir dahaki sefere kanal numarası farklı olsa da doğrudan anlar. Senin konuşma tarzına alışır.</p>
+      <ul><li>Öğrendikleri telefonda kalır, internet gerekmez</li><li>“Öğrendiklerim” listesinden görür, silersin</li><li>İstersen paylaşırsın; bir sonraki sürümde herkesin Sound Chef'i gelişir</li></ul>
+    </div>
+    <div class="phone port"><img src="ogrenme.jpg" width="786" height="1560" alt="Öğrenme: 'altıncı kanalı biraz sola kaydır' cümlesi daha önce öğretilen kalıpla 'kanal 6 pan sola 30' olarak anlaşılıyor"></div>
+  </div>
+  <div class="feat">
+    <div class="txt">
+      <h2>Kurulum sihirbazı ile hazır sahne</h2>
+      <p>Salonu, grubu ve enstrümanları seç; Sound Chef başlangıç ayarlarını hazırlar. Kendi sahnelerini kutulara kaydet, tek dokunuşla geri çağır, dosya olarak başkasına ver.</p>
+      <ul><li>Açık hava, kapalı alan, salon ve stüdyo ayarları</li><li>Acemi ve Pro görünüm</li><li>Mikserdeki sahne adıyla kayıt</li></ul>
+    </div>
+    <div class="phone port"><img src="kurulum.jpg" width="786" height="1560" alt="Kurulum sihirbazı: case adı, salon türü seçimi ve kayıtlı sahne kutuları"></div>
+  </div>
+  <div class="feat flip">
+    <div class="txt">
+      <h2>Kablo nereye, çizerek anlatır</h2>
+      <p>Stage box, AES50 ya da Dante bağlantısını sor; gerekenler listesi ve bağlantı şeması karşına gelir. Ses mühendisinin bilgi kartları da internetsiz çalışır: mikrofon seçimi, +48 V, sık yapılan hatalar.</p>
+      <ul><li>X32 / M32 + S16, SD16, DL16 bağlantı planları</li><li>Mikrofon ve fantom besleme rehberi</li><li>Soru sor, kısa ve kaynaklı cevap al</li></ul>
+    </div>
+    <div class="phone port"><img src="baglanti.jpg" width="786" height="1560" alt="Bağlantı planı: X32 ile S16 stage box arasında AES50 bağlantı şeması ve gerekenler listesi"></div>
+  </div>
+</div></section>
+
+<section class="band" id="nasil" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+  <h2>Üç adımda sahnede</h2>
+  <div class="steps">
+    <div class="step"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M8 22a28 28 0 0 1 40 0M14 29a19 19 0 0 1 28 0M20 36a10 10 0 0 1 16 0" fill="none" stroke="#e3a857" stroke-width="4" stroke-linecap="round"/><circle cx="28" cy="44" r="4" fill="#e3a857"/></svg><h3>Bağlan</h3><p>Telefon ve mikser aynı Wi-Fi ağında. Sound Chef mikseri bulur; isimler, faderler ve metreler canlı gelir.</p></div>
+    <div class="step"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="8" width="8" height="40" rx="3" fill="#262626"/><rect x="24" y="8" width="8" height="40" rx="3" fill="#262626"/><rect x="38" y="8" width="8" height="40" rx="3" fill="#262626"/><rect x="7" y="30" width="14" height="8" rx="2" fill="#f2f0eb"/><rect x="21" y="16" width="14" height="8" rx="2" fill="#f2f0eb"/><rect x="35" y="24" width="14" height="8" rx="2" fill="#3cc46b"/></svg><h3>Kur</h3><p>Sihirbazla salonu ve grubu seç ya da kayıtlı sahneni çağır. Soundcheck modunda her ayar güvenle denenir.</p></div>
+    <div class="step"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="20" y="6" width="16" height="28" rx="8" fill="#e3a857"/><path d="M12 26a16 16 0 0 0 32 0M28 42v8M20 50h16" fill="none" stroke="#e3a857" stroke-width="4" stroke-linecap="round"/></svg><h3>Konuş</h3><p>“Gitarı biraz aç”, “monitör 2'de vokal az” de. Sound Chef anlar, gösterir, onayınla uygular.</p></div>
+  </div>
+</div></section>
+
+<section class="band safe" id="guven"><div class="wrap">
+  <h2>Kontrol hep sende</h2>
+  <div class="grid">
+    <div><div class="btnrow"><span class="k ok">UYGULA</span><span class="k">Vazgeç</span></div><h3>Onaysız dokunmaz</h3><p>Her değişiklik önce eski ve yeni değeriyle gösterilir. Uygulamak senin kararın.</p></div>
+    <div><div class="btnrow"><span class="k sel">SELECT</span><span class="k">CANLI</span></div><h3>Canlıda yalnız anlatır</h3><p>CANLI modda Sound Chef mikseri değiştirmez; hangi tuşa basacağını adım adım gösterir.</p></div>
+    <div><div class="btnrow"><span class="k mute">MUTE</span></div><h3>Soundcheck güvenlik mute</h3><p>Riskli ayardan sonra ilgili kanal sessize alınır; kontrol edip “mute aç” dersin.</p></div>
+    <div><div class="btnrow"><span class="k">GAIN</span></div><h3>Gain'e dokunmaz</h3><p>Ön amfi kazancı sahnedeki mikrofona bağlıdır; Sound Chef onu her zaman sana bırakır.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="paketler"><div class="wrap">
+  <h2>Paketler</h2>
+  <p class="lead" style="margin-top:12px">Sound Chef şu anda test aşamasında. Fiyatlar Google Play'de yayınla birlikte açıklanacak.</p>
+  <div class="plans">
+    <div class="plan"><h3>Sound Chef</h3><span class="price">Yapay zekasız</span><ul><li>Canlı mikser: kanal, bus, DCA, ana çıkış</li><li>Kurulum sihirbazı ve sahne kutuları</li><li>Tarifler, bilgi kartları, bağlantı planları</li><li>Sahne dosyası dışa aktarma (.scn)</li></ul><a class="cta ghost" href="#sss">Google Play'de yakında</a></div>
+    <div class="plan ai"><h3>Sound Chef + Yapay Zeka</h3><span class="price">Hepsi ve asistan</span><ul><li>Yazılı ve sesli Türkçe komut</li><li>Serbest cümleyi anlayan internetsiz yapay zeka</li><li>Senden öğrenen asistan</li><li>Soundcheck yönetimi ve CANLI'ya aktarma</li></ul><a class="cta" href="#sss">Google Play'de yakında</a></div>
+  </div>
+</div></section>
+
+<section class="band" id="sss" style="border-top:1px solid var(--line)"><div class="wrap faq">
+  <h2>Sık sorulanlar</h2>
+  <div>
+    <details open><summary>İnternet gerekir mi?</summary><p>Hayır. Telefon ve mikser aynı Wi-Fi ağında olması yeterli. Yapay zeka modeli bir kez Wi-Fi ile indirilir, sonra internetsiz çalışır.</p></details>
+    <details><summary>Hangi mikserlerle çalışır?</summary><p>Behringer X32 ve Midas M32 uyumlu mikserler. Diğer markalar için bağlantı planları ve bilgi kartları var; mikser kontrolü şimdilik X32/M32 içindir.</p></details>
+    <details><summary>Hangi telefon gerekir?</summary><p>Android telefon. Yapay zeka için 64-bit işlemci, yaklaşık 700 MB boş alan ve en az 2 GB RAM (4 GB önerilir).</p></details>
+    <details><summary>Konuştuklarım bir yere gönderiliyor mu?</summary><p>Hayır. Komutlar telefonda işlenir, hesap gerekmez. Konuşmanın yazıya çevrilmesi telefonun kendi konuşma tanıma hizmetiyle yapılır. Ayrıntılar <a href="https://github.com/djunkman/soundchef-models/blob/main/PRIVACY.md">gizlilik politikasında</a>.</p></details>
+    <details><summary>Programı silersem ne olur?</summary><p>Model, ayarlar ve öğrendikleri telefondan tamamen silinir. Güncellemeler ise üstüne kurulur, hiçbir şey kaybolmaz.</p></details>
+  </div>
+</div></section>
+
+<section class="band" style="background:#140f06;border-top:1px solid #3a2a0a"><div class="wrap close">
+  <div><h2>Bir sonraki soundcheck'te yanında olsun</h2><p>Google Play'de yayınlandığında ilk duyan sen ol.</p></div>
+  <a class="cta" href="#top">Başa dön</a>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <p>Geliştiren: <b>Murat Çulluk</b> · M2 Records</p>
+  <p><a href="https://github.com/djunkman/soundchef-models/blob/main/PRIVACY.md">Gizlilik politikası</a></p>
+  <p class="legal">Behringer, X32 ve M32 ilgili sahiplerinin markalarıdır. Sound Chef bağımsız bir uygulamadır; Behringer, Midas ya da Music Tribe ile bağlantılı değildir.</p>
+</div></footer>
+</body></html>
