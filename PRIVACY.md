@@ -2,7 +2,7 @@
 
 Son güncelleme: 3 Aralık 2026
 
-**Sound Chef**, dijital mikserler (Behringer X32/M32 uyumlu) için sahne ve ses asistanı uygulamasıdır.
+**Sound Chef** (geliştiren: Murat Çulluk · M2 Records), dijital mikserler (Behringer X32/M32 uyumlu) için sahne ve ses asistanı uygulamasıdır.
 
 ## Topladığımız veriler
 Sound Chef **hesap istemez ve kişisel veri toplamaz**. Sunucumuza hiçbir veri gönderilmez.
